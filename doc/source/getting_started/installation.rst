@@ -106,9 +106,9 @@ To install both the backend and UI methods, run this command:
 
 .. code:: bash
 
-    pip install ansys-aedt-toolkits-antenna
+    pip install "ansys-aedt-toolkits-antenna[ui]"
 
-If you only need the common API, install only the backend methods with this
+If you only need the Antenna Toolkit API, install only the backend methods with this
 command:
 
 .. code:: bash
@@ -125,7 +125,7 @@ You can be up and running with four lines of code:
 
    git clone https://github.com/ansys/pyaedt-toolkits-antenna
    cd pyaedt-toolkits-antenna
-   pip install -e .
+   pip install -e ".[ui]"
 
 Now you can run it with:
 
