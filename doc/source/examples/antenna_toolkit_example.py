@@ -47,8 +47,10 @@ aedt_version = "2026.1"
 non_graphical = False
 
 # ## Set number of cores
+#
+# On Linux, the distributed (MPI) frequency sweep can hang, so a single core is used.
 
-num_cores = 4
+num_cores = 1 if sys.platform.startswith("linux") else 4
 
 # ## Create temporary directory
 
