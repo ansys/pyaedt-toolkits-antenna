@@ -16,11 +16,11 @@ help:
 
 .install-deps:
 	@pip freeze | grep -q "pypandoc_binary" && is_pypandoc_binary_installed="yes" || is_pypandoc_binary_installed="no"
-	@if [ "${ON_CI}" = "True" ] && [ "$$is_pypandoc_binary_installed" != "yes" ]; then \
-		@echo "Removing pypandoc to avoid conflicts with pypandoc-binary needed for CI/CD"; \
+	@if [ "$$(echo "$${ON_CI}" | tr "[:upper:]" "[:lower:]")" = "true" ] && [ "$$is_pypandoc_binary_installed" != "yes" ]; then \
+		echo "Removing pypandoc to avoid conflicts with pypandoc-binary needed for CI/CD"; \
 		pip uninstall --yes pypandoc; \
-		@echo "Installing pypandoc-binary"; \
-		pip install pypandoc-binary==1.13; \
+		echo "Installing pypandoc-binary"; \
+		pip install pypandoc-binary==1.15; \
 	fi
 
 # Catch-all target: route all unknown targets to Sphinx using the new
@@ -40,9 +40,9 @@ html: .install-deps
 
 # Build pdf docs.
 pdf: .install-deps
-	@$(SPHINXBUILD) -M latex "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	-@$(SPHINXBUILD) -M latex "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 	cd $(BUILDDIR)/latex && latexmk -r latexmkrc -pdf *.tex -interaction=nonstopmode || true
-	(test -f $(BUILDDIR)/latex/ansys-aedt-toolkits-antenna.pdf && echo pdf exists) || exit 1
+	(test -f $(BUILDDIR)/latex/pyaedt-toolkits-antenna.pdf && echo pdf exists) || exit 1
 
 # build docs like the CI build
 cibuild:
