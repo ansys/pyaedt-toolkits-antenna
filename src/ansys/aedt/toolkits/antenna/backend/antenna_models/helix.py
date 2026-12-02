@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 #
-# Copyright (C) 2023 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2023 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -820,6 +821,8 @@ class AxialMode(CommonHelix):
 class AxialModeTaper(CommonHelix):
     """Manages a tapered axial mode helix antenna.
 
+    This class is accessible through the ``Hfss`` object [1]_.
+
     Notes
     -----
     .. [1] C. Balanis, "Wideband and Travelling-Wave Antennas,"
@@ -849,6 +852,13 @@ class AxialModeTaper(CommonHelix):
 
     @pyaedt_function_handler()
     def synthesis(self):
+        """Antenna synthesis.
+
+        Returns
+        -------
+        dict
+            Analytical parameters.
+        """
         parameters = {}
         light_speed = constants.SpeedOfLight
         freq_hz = constants.unit_converter(self.frequency, "Freq", self.frequency_unit, "Hz")
@@ -899,6 +909,10 @@ class AxialModeTaper(CommonHelix):
 
     @pyaedt_function_handler()
     def model_hfss(self):
+        """Draw the antenna in HFSS.
+
+        Once the antenna is created, this method is not used anymore.
+        """
         return self._single_feed_model("-{}".format(self.synthesis_parameters.radius_change.hfss_variable))
 
     @pyaedt_function_handler()
@@ -914,6 +928,8 @@ class AxialModeTaper(CommonHelix):
 
 class NormalMode(CommonHelix):
     """Manages a normal mode helix antenna.
+
+    This class is accessible through the ``Hfss`` object [1]_.
 
     Notes
     -----
@@ -944,6 +960,13 @@ class NormalMode(CommonHelix):
 
     @pyaedt_function_handler()
     def synthesis(self):
+        """Antenna synthesis.
+
+        Returns
+        -------
+        dict
+            Analytical parameters.
+        """
         parameters = {}
         light_speed = constants.SpeedOfLight
         freq_hz = constants.unit_converter(self.frequency, "Freq", self.frequency_unit, "Hz")
@@ -993,6 +1016,10 @@ class NormalMode(CommonHelix):
 
     @pyaedt_function_handler()
     def model_hfss(self):
+        """Draw the antenna in HFSS.
+
+        Once the antenna is created, this method is not used anymore.
+        """
         return self._single_feed_model()
 
     @pyaedt_function_handler()
@@ -1008,6 +1035,8 @@ class NormalMode(CommonHelix):
 
 class QuadrifilarOpen(CommonHelix):
     """Manages an open quadrifilar helix antenna.
+
+    This class is accessible through the ``Hfss`` object [1]_.
 
     Notes
     -----
@@ -1038,6 +1067,13 @@ class QuadrifilarOpen(CommonHelix):
 
     @pyaedt_function_handler()
     def synthesis(self):
+        """Antenna synthesis.
+
+        Returns
+        -------
+        dict
+            Analytical parameters.
+        """
         parameters = {}
         freq_ghz = constants.unit_converter(self.frequency, "Freq", self.frequency_unit, "GHz")
 
@@ -1057,6 +1093,10 @@ class QuadrifilarOpen(CommonHelix):
 
     @pyaedt_function_handler()
     def model_hfss(self):
+        """Draw the antenna in HFSS.
+
+        Once the antenna is created, this method is not used anymore.
+        """
         return self._quadrifilar_model()
 
     @pyaedt_function_handler()
@@ -1072,6 +1112,8 @@ class QuadrifilarOpen(CommonHelix):
 
 class QuadrifilarShort(CommonHelix):
     """Manages a shorted quadrifilar helix antenna.
+
+    This class is accessible through the ``Hfss`` object [1]_.
 
     Notes
     -----
@@ -1102,6 +1144,13 @@ class QuadrifilarShort(CommonHelix):
 
     @pyaedt_function_handler()
     def synthesis(self):
+        """Antenna synthesis.
+
+        Returns
+        -------
+        dict
+            Analytical parameters.
+        """
         parameters = {}
         freq_ghz = constants.unit_converter(self.frequency, "Freq", self.frequency_unit, "GHz")
         syn_resonant_freq = 0.9322
@@ -1123,6 +1172,10 @@ class QuadrifilarShort(CommonHelix):
 
     @pyaedt_function_handler()
     def model_hfss(self):
+        """Draw the antenna in HFSS.
+
+        Once the antenna is created, this method is not used anymore.
+        """
         return self._quadrifilar_model(shorted=True)
 
     @pyaedt_function_handler()
