@@ -305,7 +305,7 @@ tests = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ansys-aedt-toolkits-common", extras = ["all"], specifier = ">=0.17.0" },
+    { name = "ansys-aedt-toolkits-common", extras = ["all"], specifier = ">=0.18.0" },
     { name = "ansys-tools-visualization-interface" },
     { name = "pyinstaller", marker = "extra == 'freeze'" },
     { name = "typer", specifier = ">=0.20.0" },
@@ -364,16 +364,16 @@ tests = [
 
 [[package]]
 name = "ansys-aedt-toolkits-common"
-version = "0.17.0"
+version = "0.18.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansys-tools-common" },
     { name = "pyaedt" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7b/34/3f9c713972566793a23a6adca94d7ebab445a125808208db076ea137f86f/ansys_aedt_toolkits_common-0.17.0.tar.gz", hash = "sha256:76d6f84cca82e6579c836080ade106c2553a5b22f58faf9e11de60b3a6b05f96", size = 235802, upload-time = "2026-11-18T19:25:08.071Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c6/a9/433554d8018836ccaf322ebb5bba88bcbc4b1ac6655002c148a06988b808/ansys_aedt_toolkits_common-0.18.0.tar.gz", hash = "sha256:357ee7b1bf00ca327d0ed33cda54fe803990a4e3a7f44c1e14a9bb16843e8fbf", size = 237373, upload-time = "2026-12-02T11:28:12.447Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5a/7a/bb005cfe4373e01531ec6feae58ad0ec48ff0d58483cb7c827ac85b0f39c/ansys_aedt_toolkits_common-0.17.0-py3-none-any.whl", hash = "sha256:9404a29876a6d025c60fee4f0cce4773dd83ee00a177ef93c57518a231b7b00c", size = 333510, upload-time = "2026-11-18T19:25:06.266Z" },
+    { url = "https://files.pythonhosted.org/packages/47/26/2b079bad302b0bdf561bfd61d436e44895b36f0cc21f75a3821b5a36e2ba/ansys_aedt_toolkits_common-0.18.0-py3-none-any.whl", hash = "sha256:bac3170f887d52f452f7018a7c3b87a4cf0394fbff08b279d95eaa2d909c011b", size = 333531, upload-time = "2026-12-02T11:28:10.652Z" },
 ]
 
 [package.optional-dependencies]
@@ -3081,7 +3081,7 @@ wheels = [
 
 [[package]]
 name = "pyaedt"
-version = "1.9.0"
+version = "1.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansys-tools-common" },
@@ -3096,9 +3096,9 @@ dependencies = [
     { name = "tomli-w" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a1/33/4fd61364e4f7f474de0bb0b48d1d9246f18122adf04a806c12e70e202e29/pyaedt-1.9.0.tar.gz", hash = "sha256:9ae9d9ae03f9bd185c7a274670bdda1c0fc74de81c76c8385493a27d2e046dd8", size = 27683795, upload-time = "2026-10-10T15:36:44.718Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b4/92/f3fe124181094bb0d92a1ab813b0110355f9395496f5c2bedd9ce21f47a3/pyaedt-1.11.0.tar.gz", hash = "sha256:a4b66fe3b1a224bd56abfdb0c813f09037042dcdadd4cd16e8d77830be49f212", size = 31068900, upload-time = "2026-11-27T14:16:44.656Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/3f/947318898b5597accd24e072c5f6468cc6b81d8a94bf50fa5ab994c3f32c/pyaedt-1.9.0-py3-none-any.whl", hash = "sha256:2db03d1e4c70c14fed8eb05f91cc68506932c173107c220f901a1a8b1b44cbc8", size = 7675096, upload-time = "2026-10-10T15:36:41.083Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/09/fa493d9137581970c0408b42c53e8718e124282ae2213fb7203a6a22149a/pyaedt-1.11.0-py3-none-any.whl", hash = "sha256:10026d7861e19d6328bbe1ad402d6736e45d0f2c992794d3e37f977f5b5f6a72", size = 11216219, upload-time = "2026-11-27T14:16:41.254Z" },
 ]
 
 [package.optional-dependencies]
