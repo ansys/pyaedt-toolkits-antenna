@@ -236,7 +236,7 @@ jobs:
           if-no-files-found: error
 
   test-application-linux:
-    name: "Test AppImage - ${{ matrix.image }}"
+    name: "Test AppImage - ${{ matrix.distro }}"
     runs-on: ubuntu-latest
     needs: build-application-linux
     permissions:
@@ -244,7 +244,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ["ubuntu:22.04", "ubuntu:24.04", "debian:12", "rockylinux/rockylinux:8", "rockylinux/rockylinux:9", "fedora:latest"]
+        include:
+          - distro: Ubuntu 22.04
+            image: ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+          - distro: Ubuntu 24.04
+            image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+          - distro: Debian 12
+            image: debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+          - distro: Rocky Linux 8
+            image: rockylinux/rockylinux:8@sha256:e8a49c5403b687db05d4d67333fa45808fbe74f36e683cec7abb1f7d0f2338c6
+          - distro: Rocky Linux 9
+            image: rockylinux/rockylinux:9@sha256:03303863808e9cd79f0c58c833db3e5f9cde9f2abe16804a267b05dc54af86e4
+          - distro: Fedora 43
+            image: fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5
     container:
       image: ${{ matrix.image }}
     steps:
