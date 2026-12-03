@@ -5,6 +5,7 @@
 # and uses the static uruntime AppImage runtime. uruntime ships its own
 # squashfuse, so libfuse2 is not required on the target system. When FUSE is
 # unavailable it falls back to user namespaces and then to extract-and-run.
+# prune_appdir.sh drops the dependencies that the toolkit never loads.
 #
 # Run it inside the quay.io/pypa/manylinux_2_28_x86_64 image so that every
 # bundled library works on glibc 2.28 and later (RHEL/Rocky 8, Ubuntu 20.04+,
@@ -74,6 +75,31 @@ OUTPUT="${OUTPUT_DIR}/Antenna-Toolkit-x86_64.AppImage"
 find "${PYTHON_HOME}/bin" -mindepth 1 ! -name 'python*' -delete
 
 bash "${SCRIPT_DIR}/bundle_libs.sh" "${APPDIR}" "${PYTHON_VERSION}"
+bash "${SCRIPT_DIR}/prune_appdir.sh" "${APPDIR}" "${PYTHON_VERSION}"
+
+# Fail early if pruning removed something the toolkit imports.
+QT_QPA_PLATFORM=offscreen "${PYTHON}" - <<'EOF'
+import importlib
+
+for name in (
+    "ansys.aedt.toolkits.antenna.run_toolkit",
+    "ansys.aedt.toolkits.antenna.backend.run_backend",
+    "ansys.aedt.toolkits.antenna.ui.run_frontend",
+    "ansys.aedt.core.visualization.advanced.farfield_visualization",
+    "ansys.aedt.core.visualization.advanced.touchstone_parser",
+    "ansys.tools.visualization_interface",
+    "ansys.tools.visualization_interface.backends.pyvista",
+    "pyvistaqt",
+    "pyqtgraph",
+    "qdarkstyle",
+    "skrf",
+    "matplotlib.pyplot",
+    "PySide6.QtSvgWidgets",
+    "PySide6.QtOpenGLWidgets",
+):
+    importlib.import_module(name)
+print("Import check passed")
+EOF
 
 sed "s/@PYTHON_VERSION@/${PYTHON_VERSION}/g" "${SCRIPT_DIR}/AppRun" > "${APPDIR}/AppRun"
 chmod +x "${APPDIR}/AppRun"
