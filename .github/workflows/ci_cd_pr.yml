@@ -210,123 +210,67 @@ jobs:
           name: Antenna-Toolkit-Installer-windows
           path: dist/*.exe
 
-  build-application-linux-debian:
-    strategy:
-      matrix:
-        os: ["24.04", "22.04"]
-      fail-fast: false
-    name: "Build Application - Ubuntu ${{ matrix.os }}"
-    runs-on: ubuntu-${{ matrix.os }}
+  build-application-linux:
+    name: "Build Application - Linux AppImage"
+    runs-on: ubuntu-latest
     needs: smoke-tests
     permissions:
       contents: read
+    container:
+      # Build against glibc 2.28 so the AppImage runs on RHEL/Rocky 8 and later.
+      image: quay.io/pypa/manylinux_2_28_x86_64@sha256:13fcfc34ebda190dc5781b8abef30bb4ebd41b947cc9e48af93a21ce73492fd4
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ env.TESTS_PYTHON_VERSION }}
-
-      # Bootstrap from the PSF-published wheel and hash: an index-based upgrade
-      # would still rely on the old pip's compromised CA bundle.
-      - name: "Bootstrap pip with a safe certificate bundle"
-        shell: bash
-        run: |
-          python -m pip --disable-pip-version-check install --no-cache-dir --force-reinstall "pip @ https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl#sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          activate-environment: true
-          enable-cache: false
-          prune-cache: true
-
-      - name: Install Linux Dependencies
-        run: |
-          sudo apt update
-          sudo apt-get install -y --no-install-recommends ca-certificates
-          sudo apt install aptitude -y;
-          sudo aptitude install libfontconfig1-dev \
-            libfreetype6-dev \
-            libx11-dev \
-            libx11-xcb-dev \
-            libxext-dev \
-            libxfixes-dev \
-            libxi-dev \
-            libxrender-dev \
-            libxcb1-dev \
-            libxcb-glx0-dev \
-            libxcb-keysyms1-dev \
-            libxcb-image0-dev \
-            libxcb-shm0-dev \
-            libxcb-icccm4-dev \
-            libxcb-sync-dev \
-            libxcb-xfixes0-dev \
-            libxcb-shape0-dev \
-            libxcb-randr0-dev \
-            libxcb-render-util0-dev \
-            libxcb-cursor-dev \
-            libxcb-util-dev \
-            libxcb-xkb-dev \
-            libxcb-xinerama0-dev \
-            libxkbcommon-dev \
-            libxkbcommon-x11-dev \
-            -y
-          sudo apt install ruby -y
-          sudo gem install fpm
-
-      - name: Install Python Dependencies
-        run: |
-          uv sync --frozen --extra freeze
-
-      - name: Extract version
-        run: |
-          set -e
-          python installer/extract_version.py
-
-      - name: Freeze application
+      - name: Build AppImage
         env:
-          ADD_PYTHON_BINARIES: true
-        run: pyinstaller frozen.spec
-
-      - name: Setup and Copy Linux files for packaging
-        run: |
-          mkdir -p package/opt
-          mkdir -p package/share/applications
-          mkdir -p package/share/icons
-          cp -r dist/antenna_toolkit package/opt/antenna_toolkit
-          cp installer/assets/splash_icon.svg package/share/icons/splash_icon.svg
-          cp installer/linux/debian/antenna_toolkit_prebuild.desktop package/share/applications
-          find package/opt/antenna_toolkit -type f -exec chmod 644 -- {} +
-          find package/opt/antenna_toolkit -type d -exec chmod 755 -- {} +
-          find package/share -type f -exec chmod 644 -- {} +
-          chmod +x package/opt/antenna_toolkit/antenna_toolkit
-          chmod +x package/opt/antenna_toolkit/_internal/assets/uninstaller_ubuntu.sh
-          version=v`cat ./installer/VERSION`
-          echo "APPLICATION_VERSION=$version" >> $GITHUB_ENV
-          set -x  # Debug mode
-          fpm -v $version --fpm-options-file installer/linux/debian/fpm-options-debian
-
-      - name: Create zip file
-        env:
-          MATRIX_OS: ${{ matrix.os }}
-        run: |
-          cp installer/linux/debian/installer.sh installer.sh
-          cp installer/linux/debian/postInstallScript.sh postInstallScript.sh
-          chmod +x installer.sh postInstallScript.sh antenna_toolkit.deb
-          version=$(cat ./installer/VERSION)
-          os_version_processed=$(echo "${MATRIX_OS}" | sed 's/\./_/g')
-          zip_name="Antenna-Toolkit-Installer-ubuntu_${os_version_processed}.zip"
-          echo "OS_VERSION_PROCESSED=${os_version_processed}" >> $GITHUB_ENV
-          echo "APPLICATION_VERSION=v${version}" >> $GITHUB_ENV
-          zip -r $zip_name antenna_toolkit.deb installer.sh postInstallScript.sh
+          APPIMAGE_EXTRACT_AND_RUN: 1
+        run: bash installer/linux/appimage/build_appimage.sh dist
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: Antenna-Toolkit-Installer-ubuntu_${{ matrix.os }}
-          path: Antenna-Toolkit-Installer-ubuntu_${{ env.OS_VERSION_PROCESSED }}.zip
+          name: Antenna-Toolkit-AppImage
+          path: dist/*.AppImage
+          if-no-files-found: error
+
+  test-application-linux:
+    name: "Test AppImage - ${{ matrix.distro }}"
+    runs-on: ubuntu-latest
+    needs: build-application-linux
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: Ubuntu 22.04
+            image: ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+          - distro: Ubuntu 24.04
+            image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+          - distro: Debian 12
+            image: debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+          - distro: Rocky Linux 8
+            image: rockylinux/rockylinux:8@sha256:e8a49c5403b687db05d4d67333fa45808fbe74f36e683cec7abb1f7d0f2338c6
+          - distro: Rocky Linux 9
+            image: rockylinux/rockylinux:9@sha256:bb5755f96bec05ff26165e779ec843d7167544be9e50770508f307019a6d05c4
+          - distro: Fedora 43
+            image: fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: Antenna-Toolkit-AppImage
+          path: dist
+
+      - name: Run the AppImage without FUSE
+        run: bash installer/linux/appimage/smoke_test.sh dist/Antenna-Toolkit-x86_64.AppImage
 
   tests_windows:
     name: "Windows Tests"
@@ -488,7 +432,7 @@ jobs:
   build-library:
     name: "Build library artifacts"
     runs-on: ubuntu-latest
-    needs: [doc-build, tests_windows, tests_linux, build-application-windows, build-application-linux-debian]
+    needs: [doc-build, tests_windows, tests_linux, build-application-windows, test-application-linux]
     permissions:
       contents: read
     steps:
