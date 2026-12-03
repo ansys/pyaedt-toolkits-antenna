@@ -36,4 +36,5 @@ walkthrough
 CLI
 Pydantic
 boolean
-[Ss]ynopsysglibc
+[Ss]ynopsys
+glibc
