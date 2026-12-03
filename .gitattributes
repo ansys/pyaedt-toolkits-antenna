@@ -1,3 +1,4 @@
 * text=auto !eol
 *.sh         eol=lf
 *.bat        eol=crlf
+installer/linux/appimage/AppRun eol=lf
