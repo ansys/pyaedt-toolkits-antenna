@@ -38,9 +38,6 @@ added_files += copy_metadata('ansys-aedt-toolkits-antenna')
 added_files += copy_metadata('ansys-tools-visualization-interface')
 added_files += collect_data_files('rfc3987_syntax', includes=['**/*'])
 
-if is_linux:
-    added_files +=[(os.path.join(ASSETS_PATH, 'scripts'), 'assets')]
-
 # Collect PyVista and its dependencies
 pv_datas, pv_binaries, pv_hidden = collect_all('pyvista')
 vtk_datas, vtk_binaries, vtk_hidden = collect_all('vtk')
