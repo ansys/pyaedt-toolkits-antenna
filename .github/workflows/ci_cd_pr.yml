@@ -222,7 +222,7 @@ jobs:
           persist-credentials: false
 
       - name: Build AppImage
-        uses: ansys/pyaedt-toolkits-common/.github/actions/build-appimage@1249eff51a8c29758a63b2f9f5f153a56bee16b5 # zizmor: ignore[stale-action-refs,ref-version-mismatch] TODO: pin to a common toolkit release
+        uses: ansys/pyaedt-toolkits-common/.github/actions/build-appimage@fd7e11d54664b4bc6b06e3a62bfa3113250fbc04 # zizmor: ignore[stale-action-refs,ref-version-mismatch] TODO: pin to a common toolkit release
         with:
           app-id: antenna_toolkit
           app-name: Antenna Toolkit
@@ -247,7 +247,7 @@ jobs:
         distribution: [ubuntu-22.04, ubuntu-24.04, debian-12, rocky-8, rocky-9, fedora-43]
     steps:
       - name: Run the AppImage without FUSE
-        uses: ansys/pyaedt-toolkits-common/.github/actions/test-appimage@1249eff51a8c29758a63b2f9f5f153a56bee16b5 # zizmor: ignore[stale-action-refs,ref-version-mismatch] TODO: pin to a common toolkit release
+        uses: ansys/pyaedt-toolkits-common/.github/actions/test-appimage@fd7e11d54664b4bc6b06e3a62bfa3113250fbc04 # zizmor: ignore[stale-action-refs,ref-version-mismatch] TODO: pin to a common toolkit release
         with:
           distribution: ${{ matrix.distribution }}
           window-title: Antenna Wizard
