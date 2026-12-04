@@ -37,3 +37,4 @@ CLI
 Pydantic
 boolean
 [Ss]ynopsys
+glibc
