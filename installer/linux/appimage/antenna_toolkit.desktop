@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Antenna Toolkit
+Comment=Ansys AEDT Antenna Toolkit
+Exec=AppRun
+Icon=antenna_toolkit
+Terminal=false
+Categories=Science;Engineering;
+StartupWMClass=antenna_toolkit

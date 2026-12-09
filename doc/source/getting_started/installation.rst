@@ -16,10 +16,8 @@ The following installers are available for different operating systems:
      - Operating System
    * - `Download <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest/download/Antenna-Toolkit-Installer-windows.exe>`_
      - Windows
-   * - `Download <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest/download/Antenna-Toolkit-Installer-ubuntu_22_04.zip>`_
-     - Ubuntu 22.04
-   * - `Download <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest/download/Antenna-Toolkit-Installer-ubuntu_24_04.zip>`_
-     - Ubuntu 24.04
+   * - `Download <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest/download/Antenna-Toolkit-x86_64.AppImage>`_
+     - Linux x86_64 (glibc 2.28 or later)
 
 Visit the `Releases
 <https://github.com/ansys/pyaedt-toolkits-antenna/releases>`__ page and pull
@@ -45,55 +43,38 @@ Installing the ``Antenna Toolkit``
 
   .. tab-item:: Linux
 
-    .. tab-set::
+    The ``Antenna Toolkit`` is distributed as a single AppImage file that bundles
+    Python and every dependency. It does not need an installation, administrator
+    privileges or ``libfuse2``.
 
-      .. tab-item:: Ubuntu
+    Supported distributions are those with glibc 2.28 or later and a graphical
+    desktop, for example:
 
-        Prerequisites:
+    * Ubuntu 22.04 and 24.04
+    * Debian 12
+    * Red Hat Enterprise Linux and Rocky Linux 8 and 9
+    * Fedora
+    * openSUSE Leap 15.6
 
-        #. **OS** supported for **Ubuntu(24.04 and 22.04)**.
+    To run the ``Antenna Toolkit``, follow these steps.
 
-        #. Update ``apt-get`` repository and install the following packages with **sudo** privileges:
-           **wget, gnome, libffi-dev, libssl-dev, libsqlite3-dev, libxcb-xinerama0 and build-essential** packages with **sudo** privileges
+    #. Download ``Antenna-Toolkit-x86_64.AppImage`` from the
+       `latest available release <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest>`_.
 
-           .. code:: shell
+    #. Make the file executable and run it:
 
-             sudo apt-get update -y
-             sudo apt-get install wget gnome libffi-dev libssl-dev libsqlite3-dev libxcb-xinerama0 build-essential -y
+       .. code:: shell
 
-        #. Install **zlib** package
+         chmod +x Antenna-Toolkit-x86_64.AppImage
+         ./Antenna-Toolkit-x86_64.AppImage
 
-           .. code:: shell
+    The ``Antenna Toolkit`` window should appear at this stage.
 
-             wget https://zlib.net/current/zlib.tar.gz
-             tar xvzf zlib.tar.gz
-             cd zlib-*
-             make clean
-             ./configure
-             make
-             sudo make install
+    The AppImage mounts itself with FUSE when the system allows it. Otherwise, it
+    extracts itself to a temporary directory, which makes the first start slower.
+    Set ``TMPDIR`` to choose another location for this directory.
 
-        To install the ``Antenna Toolkit``, follow below steps.
-
-        #. Download the necessary installer from the `latest available release <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest>`_.
-           The file should be named ``Antenna-Toolkit-Installer-ubuntu_*.zip``.
-
-        #. Execute the below command on the terminal
-
-           .. code:: shell
-
-             unzip Antenna-Toolkit-Installer-ubuntu_*.zip
-             ./installer.sh
-
-        #. Search for the ``Antenna Toolkit`` and run it.
-
-        The ``Antenna Toolkit`` window should appear at this stage.
-
-        To uninstall the ``Antenna Toolkit``, follow below steps.
-
-        #. Go to File menu. Click Uninstall option.
-
-        #. Click ``Uninstall`` button.
+    To uninstall the ``Antenna Toolkit``, delete the AppImage file.
 
 
 Python installation
@@ -220,6 +201,16 @@ This app can be deployed as a 'frozen' app using `pyinstaller
 
 This generates app files at ``dist/antenna_toolkit`` and you
 can run it locally by executing ``Antenna Toolkit.exe``.
+
+To build the Linux AppImage, run the build script inside the ``manylinux_2_28``
+image:
+
+.. code:: bash
+
+   docker run --rm -v "$PWD:/src" -w /src -e APPIMAGE_EXTRACT_AND_RUN=1 \
+       quay.io/pypa/manylinux_2_28_x86_64 \
+       bash installer/linux/appimage/build_appimage.sh dist
+
 For more information on how to create a standalone executable, refer to this section:
 `How to distribute
 <https://aedt.common.toolkit.docs.pyansys.com/version/stable/distributing.html>`_.
