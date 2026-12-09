@@ -1,3 +1,7 @@
+.. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-antenna/main/doc/source/_static/banner.svg
+   :alt: Antenna Toolkit: pick an antenna from the catalog, synthesize it, and analyze it in AEDT.
+   :width: 100%
+
 Antenna Toolkit
 ===============
 
@@ -23,52 +27,51 @@ Antenna Toolkit
   :target: https://github.com/psf/black
   :alt: black
 
-.. |deepwiki| image:: https://deepwiki.com/badge.svg
+.. |deepwiki| image:: https://img.shields.io/badge/DeepWiki-Open%20wiki-6C5CE7
    :target: https://deepwiki.com/ansys/pyaedt-toolkits-antenna
-   
+
 .. reuse_start
 
-The Antenna Toolkit is a Python interface for accelerating antenna design
-using `Ansys Electronics Desktop <https://www.ansys.com/products/electronics>`_
-(AEDT). You can launch this toolkit from the AEDT UI or launch it directly
-from a Python console. This toolkit can also be launched as desktop application
-based on `Pyside6 <https://doc.qt.io/qtforpython-6/quickstart.html>`_.
+The **Antenna Toolkit** designs antennas in `Ansys Electronics Desktop <https://www.ansys.com/products/electronics>`_
+(AEDT). Pick an antenna, give it a target frequency, and the toolkit sizes it, builds it in
+HFSS and plots the results. Use it from the desktop app, from AEDT, from the ``pyaedt antenna``
+command line, or from Python. It requires AEDT 2025 R1 or later.
 
-Requirements
-~~~~~~~~~~~~
-In addition to the runtime dependencies listed in the `Getting started <https://aedt.antenna.toolkit.docs.pyansys.com/version/stable/getting_started/index.html>`_,
-the Antenna Toolkit requires AEDT 2025 R1 or later.
+.. list-table::
+   :widths: 50 50
 
-Documentation and issues
-~~~~~~~~~~~~~~~~~~~~~~~~
-Documentation for the latest stable release of the Antenna Toolkit is hosted at
-`Antenna Toolkit documentation <https://aedt.antenna.toolkit.docs.pyansys.com/version/stable/index.html>`_.
+   * - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-antenna/main/doc/source/_static/antenna_catalog_2.png
+          :alt: Antenna catalog with Bowtie, Horn, Patch, Helix and more families
 
-In the upper right corner of the documentation's title bar, there is an option for switching from
-viewing the documentation for the latest stable release to viewing the documentation for the
-development version or previously released versions.
+       **Choose from the catalog**
+     - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-antenna/main/doc/source/_static/antenna_synthesis.png
+          :alt: Synthesis view with antenna parameters and a dimensioned sketch
 
-On the `Antenna Toolkit Issues <https://github.com/ansys/pyaedt-toolkits-antenna/issues>`_
-page, you can create issues to report bugs and request new features. On the `Discussions <https://discuss.ansys.com/>`_
-page on the Ansys Developer portal, you can post questions, share ideas, and get community feedback.
+       **Synthesize from a frequency**
+   * - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-antenna/main/doc/source/_static/bowtie_example.png
+          :alt: Two bowtie antennas generated in the HFSS 3D modeler
 
-Distributing
-~~~~~~~~~~~~
-This project is vectored to be an open-source project. For the time being, feel
-free to distribute it internally, but direct users to visit the `Releases
-<https://github.com/ansys/pyaedt-toolkits-antenna/releases>`__ page
+       **Generate the model in HFSS**
+     - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-antenna/main/doc/source/_static/get_results.png
+          :alt: Realized gain cuts, S-parameters and a 3D far-field plot
 
-Security
-~~~~~~~~
-The versions that are still supported for security updates can be found at
-the `Security guidelines <https://github.com/ansys/pyaedt-toolkits-antenna/blob/main/SECURITY.md>`_
-site. Information on how to report vulnerabilities is also found.
+       **Analyze gain and far fields**
+
+Get started
+~~~~~~~~~~~
+
+.. code:: bash
+
+   pip install "ansys-aedt-toolkits-antenna[ui]"
+   run_toolkit                                       # desktop app
+   pyaedt antenna synthesize bowtie --frequency 2.4  # command line
+
+See the `documentation <https://aedt.antenna.toolkit.docs.pyansys.com/version/stable/index.html>`_ for the user guide, CLI and API reference.
+Report bugs and request features on the `Issues <https://github.com/ansys/pyaedt-toolkits-antenna/issues>`_
+page, or ask questions in the `Ansys Developer forum <https://discuss.ansys.com/>`_.
 
 License
 ~~~~~~~
-The Antenna Toolkit is licensed under the `MIT license <https://opensource.org/license/mit/>`_.
-
-This toolkit makes no commercial claim over Ansys whatsoever.
-The use of this toolkit requires a legally licensed copy of AEDT.
-For more information, see the `Ansys Electronics <https://www.ansys.com/products/electronics>`_ 
-page on the Ansys website.
+MIT licensed. Using the toolkit requires a legally licensed copy of AEDT. See
+`SECURITY.md <https://github.com/ansys/pyaedt-toolkits-antenna/blob/main/SECURITY.md>`_
+for supported versions and how to report vulnerabilities.
