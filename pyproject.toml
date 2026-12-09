@@ -11,8 +11,9 @@ readme = "README.rst"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "ANSYS, Inc.", email = "pyansys.core@ansys.com" }]
-maintainers = [{ name = "ANSYS, Inc.", email = "pyansys.core@ansys.com" }]
+authors = [{ name = "Synopsys, Inc. and ANSYS, Inc.", email = "pyansys-core@synopsys.com" }]
+maintainers = [{ name = "Synopsys, Inc. and ANSYS, Inc.", email = "pyansys-core@synopsys.com" }]
+
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
@@ -21,16 +22,22 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "ansys-aedt-toolkits-common[all]>=0.18.0",
-    "ansys-tools-visualization-interface",
+    "ansys-aedt-toolkits-common>=0.18.0",
     "typer>=0.20.0",
 ]
 
 [project.optional-dependencies]
+ui = [
+    "ansys-aedt-toolkits-common[all]>=0.18.0",
+    "ansys-tools-visualization-interface",
+]
 freeze = [
-    "pyinstaller"
+    "ansys-aedt-toolkits-common[all]>=0.18.0",
+    "ansys-tools-visualization-interface",
+    "pyinstaller",
 ]
 
 [dependency-groups]
@@ -56,6 +63,8 @@ doc = [
     "pyvista[jupyter]",
 ]
 tests = [
+    "ansys-aedt-toolkits-common[all]>=0.17.0",
+    "ansys-tools-visualization-interface",
     "pytest",
     "pytest-cov",
     "pytest-qt",

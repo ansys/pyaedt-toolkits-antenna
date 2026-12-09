@@ -26,8 +26,8 @@ import math
 
 import pytest
 
-from ansys.aedt.toolkits.antenna.backend.antenna_models.common import StandardWaveguide
-from ansys.aedt.toolkits.antenna.backend.antenna_models.common import TransmissionLine
+from ansys.aedt.toolkits.antenna.backend.antenna_models.standard_waveguide import StandardWaveguide
+from ansys.aedt.toolkits.antenna.backend.antenna_models.transmission_line import TransmissionLine
 
 test_project_name = "Patch_test"
 
