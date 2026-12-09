@@ -124,6 +124,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def number_of_patches_x(self):
+        """Number of patches along the X axis.
+
+        Returns
+        -------
+        int
+        """
         return self._input_parameters.number_of_patches_x
 
     @number_of_patches_x.setter
@@ -132,6 +138,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def number_of_patches_y(self):
+        """Number of patches along the Y axis.
+
+        Returns
+        -------
+        int
+        """
         return self._input_parameters.number_of_patches_y
 
     @number_of_patches_y.setter
@@ -140,6 +152,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def feed_rotation_angle(self):
+        """Feed rotation angle in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.feed_rotation_angle
 
     @feed_rotation_angle.setter
@@ -148,6 +166,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_1_rotation_angle(self):
+        """Rotation angle of element 1 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_1_rotation_angle
 
     @element_1_rotation_angle.setter
@@ -156,6 +180,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_2_rotation_angle(self):
+        """Rotation angle of element 2 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_2_rotation_angle
 
     @element_2_rotation_angle.setter
@@ -164,6 +194,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_3_rotation_angle(self):
+        """Rotation angle of element 3 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_3_rotation_angle
 
     @element_3_rotation_angle.setter
@@ -172,6 +208,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_4_rotation_angle(self):
+        """Rotation angle of element 4 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_4_rotation_angle
 
     @element_4_rotation_angle.setter
@@ -180,6 +222,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_1_port_phase(self):
+        """Port phase of element 1 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_1_port_phase
 
     @element_1_port_phase.setter
@@ -188,6 +236,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_2_port_phase(self):
+        """Port phase of element 2 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_2_port_phase
 
     @element_2_port_phase.setter
@@ -196,6 +250,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_3_port_phase(self):
+        """Port phase of element 3 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_3_port_phase
 
     @element_3_port_phase.setter
@@ -204,6 +264,12 @@ class CommonPatch(CommonAntenna):
 
     @property
     def element_4_port_phase(self):
+        """Port phase of element 4 in degrees.
+
+        Returns
+        -------
+        float
+        """
         return self._input_parameters.element_4_port_phase
 
     @element_4_port_phase.setter
