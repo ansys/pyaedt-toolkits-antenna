@@ -23,7 +23,7 @@ Antenna Toolkit
   :target: https://github.com/psf/black
   :alt: black
 
-.. |deepwiki| image:: https://deepwiki.com/badge.svg
+.. |deepwiki| image:: https://img.shields.io/badge/DeepWiki-Open%20wiki-6C5CE7
    :target: https://deepwiki.com/ansys/pyaedt-toolkits-antenna
    
 .. reuse_start
