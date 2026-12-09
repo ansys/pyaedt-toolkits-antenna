@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Antenna Toolkit</title>
+  <desc id="d">A bowtie antenna on a substrate radiates while the toolkit workflow is listed: pick from the catalog, synthesize, and analyze in AEDT.</desc>
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb71b" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffb71b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="300" rx="12" fill="#0d1117"/>
+
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">
+    <text x="40" y="84" font-size="40" fill="#e6edf3"><tspan fill="#ffb71b">&gt;</tspan> antenna-toolkit</text>
+    <text x="40" y="116" font-size="16" fill="#8b949e">design, synthesize and analyze antennas in Ansys AEDT</text>
+    <text x="40" y="166" font-size="17" fill="#e6edf3">/workflow</text>
+    <text x="44" y="200" font-size="16" fill="#8b949e">├─</text><circle cx="80" cy="195" r="5" fill="#7ee787"/>
+    <text x="94" y="200" font-size="16" fill="#e6edf3">catalog</text><text x="200" y="200" font-size="16" fill="#8b949e">ready-made antenna templates</text>
+    <text x="44" y="228" font-size="16" fill="#8b949e">├─</text><circle cx="80" cy="223" r="5" fill="#d2a8ff"/>
+    <text x="94" y="228" font-size="16" fill="#e6edf3">synthesize</text><text x="200" y="228" font-size="16" fill="#8b949e">from a target frequency</text>
+    <text x="44" y="256" font-size="16" fill="#8b949e">└─</text><circle cx="80" cy="251" r="5" fill="#ffb71b"/>
+    <text x="94" y="256" font-size="16" fill="#e6edf3">analyze</text><text x="200" y="256" font-size="16" fill="#8b949e">gain, S-parameters, far fields</text>
+  </g>
+
+  <g transform="translate(880 165)">
+    <circle r="130" fill="url(#glow)"/>
+    <g fill="none" stroke="#ffb71b" stroke-width="2">
+      <ellipse rx="40" ry="20" opacity="0">
+        <animate attributeName="rx" values="40;230" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="20;115" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="40" ry="20" opacity="0">
+        <animate attributeName="rx" values="40;230" dur="3s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="20;115" dur="3s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0" dur="3s" begin="1s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="40" ry="20" opacity="0">
+        <animate attributeName="rx" values="40;230" dur="3s" begin="2s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="20;115" dur="3s" begin="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0" dur="3s" begin="2s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+    <path d="M0 -70 L140 0 L0 70 L-140 0 Z" transform="translate(0 12)" fill="#0f2a14" stroke="#2ea043" stroke-opacity="0.6"/>
+    <path d="M0 -70 L140 0 L0 70 L-140 0 Z" fill="#163d1e" fill-opacity="0.9" stroke="#3fb950" stroke-width="1.5"/>
+    <path d="M-140 0 L-140 12 L0 82 L140 12 L140 0" fill="none" stroke="#3fb950" stroke-opacity="0.6"/>
+    <path d="M-4 0 L-78 -18 L-48 -42 Z" fill="#d18616" stroke="#ffb71b" stroke-width="1.2"/>
+    <path d="M4 0 L78 18 L48 42 Z" fill="#d18616" stroke="#ffb71b" stroke-width="1.2"/>
+    <circle r="3.5" fill="#ffb71b">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
