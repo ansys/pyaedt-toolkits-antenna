@@ -77,7 +77,7 @@ You can install the AEDT Antenna Toolkit in a specific Python environment from t
 
    .. code:: bash
 
-       python -m pip install ansys-aedt-toolkits-antenna
+       python -m pip install "ansys-aedt-toolkits-antenna[ui]"
 
 #. Launch the Antenna Toolkit Wizard:
 
