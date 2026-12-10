@@ -60,11 +60,55 @@ command line, or from Python. It requires AEDT 2025 R1 or later.
 Get started
 ~~~~~~~~~~~
 
+Download the installer
+----------------------
+
+The easiest way to use the toolkit is the ready-to-run installer. Each
+`release <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest>`_ includes:
+
+* **Windows**: ``Antenna-Toolkit-Installer-windows.exe``
+* **Ubuntu 22.04**: ``Antenna-Toolkit-Installer-ubuntu_22_04.zip``
+* **Ubuntu 24.04**: ``Antenna-Toolkit-Installer-ubuntu_24_04.zip``
+
+On Windows, run the installer and launch **Antenna Toolkit** from the Start menu. On Ubuntu,
+unzip the archive, run ``./installer.sh`` and launch **Antenna Toolkit** from the applications
+menu. The `installation guide <https://aedt.antenna.toolkit.docs.pyansys.com/version/stable/getting_started/installation.html>`_
+lists the Linux prerequisites.
+
+Install from PyPI
+-----------------
+
+To use the toolkit from Python or from the ``pyaedt antenna`` command line, install it with
+`uv <https://docs.astral.sh/uv/>`_ in a virtual environment:
+
 .. code:: bash
 
-   pip install "ansys-aedt-toolkits-antenna[ui]"
-   run_toolkit                                       # desktop app
-   pyaedt antenna synthesize bowtie --frequency 2.4  # command line
+   uv venv
+   uv pip install "ansys-aedt-toolkits-antenna[ui]"
+   uv run pyaedt antenna synthesize bowtie --frequency 2.4
+
+Install ``ansys-aedt-toolkits-antenna`` without the ``[ui]`` extra if you only need the Python API.
+
+Run from source
+---------------
+
+To modify the toolkit, clone the repository and let `uv <https://docs.astral.sh/uv/>`_ create the
+``.venv`` virtual environment with the UI and development dependencies:
+
+.. code:: bash
+
+   git clone https://github.com/ansys/pyaedt-toolkits-antenna
+   cd pyaedt-toolkits-antenna
+   uv sync --extra ui --group dev
+
+Launch the desktop app from ``src/ansys/aedt/toolkits/antenna/run_toolkit.py``:
+
+.. code:: bash
+
+   uv run python src/ansys/aedt/toolkits/antenna/run_toolkit.py
+
+To run the commands without ``uv run``, activate the environment first with
+``source .venv/bin/activate`` on Linux or ``.venv\Scripts\activate`` on Windows.
 
 See the `documentation <https://aedt.antenna.toolkit.docs.pyansys.com/version/stable/index.html>`_ for the user guide, CLI and API reference.
 Report bugs and request features on the `Issues <https://github.com/ansys/pyaedt-toolkits-antenna/issues>`_
