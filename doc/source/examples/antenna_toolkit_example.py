@@ -38,7 +38,7 @@ from ansys.aedt.toolkits.antenna.backend.models import properties
 #
 # Set AEDT version.
 
-aedt_version = "2026.1"
+aedt_version = "2027.1"
 
 # ## Set non-graphical mode
 #
