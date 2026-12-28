@@ -33,6 +33,7 @@ url
 uv
 venv
 walkthrough
+zlib
 CLI
 Pydantic
 boolean
