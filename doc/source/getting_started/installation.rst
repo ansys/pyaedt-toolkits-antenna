@@ -12,8 +12,8 @@ The following installers are available for different operating systems:
    :header-rows: 1
    :widths: 60 40
 
-   * - `Installer Link <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest>`_
-     - Operating System
+   * - `Installer link <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest>`_
+     - Operating system
    * - `Download <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest/download/Antenna-Toolkit-Installer-windows.exe>`_
      - Windows
    * - `Download <https://github.com/ansys/pyaedt-toolkits-antenna/releases/latest/download/Antenna-Toolkit-Installer-ubuntu_22_04.zip>`_
