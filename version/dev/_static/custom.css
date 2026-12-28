@@ -1,0 +1,7 @@
+/* Let embedded PyVista viewers use the full width of the notebook output area. */
+.bd-content .nboutput .output_area iframe.pyvista {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+}
